@@ -9,11 +9,11 @@ const noButton = document.getElementById("noButton");
 
 let opened = false;
 
+// ENVELOP OPENEN
 envelope.addEventListener("click", () => {
     if (opened) return;
 
     opened = true;
-
     flap.style.transform = "rotateX(180deg)";
 
     setTimeout(() => {
@@ -22,36 +22,46 @@ envelope.addEventListener("click", () => {
     }, 850);
 });
 
+// JA-KNOP
 yesButton.addEventListener("click", () => {
     letter.innerHTML = `
         <div class="letter-content">
-            <h1>JAAAA! ❤️🥹</h1>
-            <p>Ik ben echt superblij!</p>
-            <p>Ik kijk ernaar uit om samen iets leuks te doen. ❤️</p>
+            <h1>jippiiiii 🥹</h1>
+            <p>ikke verry happy!</p>
+            <p>i love uuu ❤️</p>
         </div>
     `;
 });
 
+// NEE-KNOP VERPLAATSEN
 function moveNoButton(event) {
     const rect = noButton.getBoundingClientRect();
 
-    const padding = 15;
-
+    const padding = 20;
     const maxX = window.innerWidth - rect.width - padding;
     const maxY = window.innerHeight - rect.height - padding;
 
-    let x;
-    let y;
+    const pointerX = event.clientX;
+    const pointerY = event.clientY;
 
-    do {
-        x = padding + Math.random() * Math.max(0, maxX - padding);
-        y = padding + Math.random() * Math.max(0, maxY - padding);
-    } while (
-        Math.hypot(
-            x + rect.width / 2 - event.clientX,
-            y + rect.height / 2 - event.clientY
-        ) < 150
-    );
+    let x = padding;
+    let y = padding;
+
+    for (let i = 0; i < 50; i++) {
+        const testX = padding + Math.random() * Math.max(0, maxX - padding);
+        const testY = padding + Math.random() * Math.max(0, maxY - padding);
+
+        const distance = Math.hypot(
+            testX + rect.width / 2 - pointerX,
+            testY + rect.height / 2 - pointerY
+        );
+
+        if (distance >= 150) {
+            x = testX;
+            y = testY;
+            break;
+        }
+    }
 
     noButton.style.position = "fixed";
     noButton.style.left = x + "px";
@@ -59,12 +69,22 @@ function moveNoButton(event) {
     noButton.style.zIndex = "100";
 }
 
+// COMPUTER
 noButton.addEventListener("mouseenter", moveNoButton);
 
+// GSM
 noButton.addEventListener("touchstart", (event) => {
+    event.preventDefault();
+
     const touch = event.touches[0];
+
     moveNoButton({
         clientX: touch.clientX,
         clientY: touch.clientY
     });
-}, { passive: true });
+}, { passive: false });
+
+// EXTRA: toetsenbord toegankelijk
+noButton.addEventListener("focus", () => {
+    noButton.blur();
+});
