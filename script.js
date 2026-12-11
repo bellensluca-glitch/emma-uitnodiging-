@@ -6,54 +6,37 @@ function openLetter() {
     opened = true;
 
     const envelope = document.querySelector(".envelope");
-    const letter = document.getElementById("letter");
     const flap = document.querySelector(".flap");
+    const letter = document.getElementById("letter");
 
     flap.style.transform = "rotateX(180deg)";
 
     setTimeout(() => {
         envelope.style.display = "none";
         letter.style.display = "block";
-        letter.style.animation = "appear 1s ease";
+
+        const noButton = document.getElementById("noButton");
+        noButton.addEventListener("mouseenter", moveNoButton);
+        noButton.addEventListener("touchstart", moveNoButton);
     }, 700);
 }
 
 function yes() {
     document.getElementById("letter").innerHTML = `
-        <h1>jippiiiiiiii</h1>
-        <p>nu ikke blijjj !</p>
-        <p>jippiiiiiii! ❤️</p>
+        <h1>jippiiii</h1>
+        <p>nu ikke verry blijj!</p>
+        <p>i love uuu ❤️</p>
     `;
 }
 
-const noButton = document.getElementById("noButton");
+function moveNoButton(event) {
+    const button = document.getElementById("noButton");
+    const rect = button.getBoundingClientRect();
 
-function moveNoButton(mouseX, mouseY) {
-    const rect = noButton.getBoundingClientRect();
+    const maxX = window.innerWidth - rect.width - 20;
+    const maxY = window.innerHeight - rect.height - 20;
 
-    const distance = 130;
-
-    let x = Math.random() * (window.innerWidth - rect.width - 30) + 15;
-    let y = Math.random() * (window.innerHeight - rect.height - 30) + 15;
-
-    while (
-        Math.abs(x - mouseX) < distance &&
-        Math.abs(y - mouseY) < distance
-    ) {
-        x = Math.random() * (window.innerWidth - rect.width - 30) + 15;
-        y = Math.random() * (window.innerHeight - rect.height - 30) + 15;
-    }
-
-    noButton.style.position = "fixed";
-    noButton.style.left = x + "px";
-    noButton.style.top = y + "px";
+    button.style.position = "fixed";
+    button.style.left = Math.max(10, Math.random() * maxX) + "px";
+    button.style.top = Math.max(10, Math.random() * maxY) + "px";
 }
-
-noButton.addEventListener("mouseenter", (event) => {
-    moveNoButton(event.clientX, event.clientY);
-});
-
-noButton.addEventListener("touchstart", (event) => {
-    const touch = event.touches[0];
-    moveNoButton(touch.clientX, touch.clientY);
-});
